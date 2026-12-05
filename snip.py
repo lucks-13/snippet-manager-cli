@@ -137,7 +137,13 @@ def run_menu():
                 if query in name.lower() or query in info["text"].lower() or query in info["tag"].lower()
             ]
             if not matches:
-                
+                print(f'No snippets matching "{query}".')
+            else:
+                print("Matching snippets : ")
+                for name, info in matches:
+                    print(f" - {name} [{info['tag']}]")
+        elif choice == "5":
+            name = input("S")
 
 def main():
     args = sys.argv[1:]
