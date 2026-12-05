@@ -68,11 +68,12 @@ def show_help():
     print("Snippet Manager")
     print('snip save <name> "<text>" [--tag <tag>] => Save a snippet')
     print("snip get <name> => Show a saved snippet")
-    print('snip edit <name> ["<new text>] [--tag <tag>] => Update a snippet')
+    print('snip edit <name> ["<new text>"] [--tag <tag>] => Update a snippet')
     print("snip list [--tag <tag>] => List saved snippets")
     print("snip search <word> => Find matching snippets")
     print("snip delete <name> => Remove a saved snippet")
-    print
+    print("snip export <file.json> => Save a backup file")
+    print("snip import <file.json> => Load snippets from a backup file")
     print("snip help => To Show this guide")
 
 def main():
