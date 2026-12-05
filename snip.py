@@ -59,4 +59,11 @@ def main():
             print(f'No snippet found named "{name}".')
     elif command == "list":
         if not data:
-            print("No sni")
+            print("No snippets saved yet.")
+            return
+        print("Saved snippets : ")
+        for name in data:
+            print(f" - {name}")
+    elif command == "delete":
+        if len(args) < 2:
+            print("Please enter a snippet name to delete. Example : ")
