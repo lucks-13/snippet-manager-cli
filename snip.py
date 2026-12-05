@@ -219,8 +219,8 @@ def main():
                 added += 1
             if save_data(data):
                 print(f"Imported {added} snippet(s), skipped {skipped}.")
-        except (json.JSONDecodeError, OSError)
-
+        except (json.JSONDecodeError, OSError):
+            print("Error : Could not read import file.")
     elif command == "delete":
         if len(args) < 2:
             print("Please enter a snippet name to delete. Example : snip delete greeting")
