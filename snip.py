@@ -127,7 +127,11 @@ def main():
             if not filter_tag or info["tag"].lower() == filter_tag
         ]
         if not items:
-            print("No m")
+            print("No matching snippets found.")
+            return
+        print("Saved snippets : ")
+        for name, info in items:
+            print(f" - {}")
 
     elif command == "delete":
         if len(args) < 2:
