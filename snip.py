@@ -128,7 +128,15 @@ def main():
         new_text = current["text"]
         new_tag = current["tag"]
         has_tag_flag = "--tag" in args[2:]
-        parsed_text, parsed_tag = 
+        parsed_text, parsed_tag = parse_save_args(args[2:])
+        if parsed_text:
+            new_text = parsed_text
+        elif len(args) == 2:
+            entered = input(f"New text (press Enter to keep current) : ").strip()
+            if entered:
+                new_text = entered
+        if has_tag_flag:
+            
     elif command == "list":
         if not data:
             print("No snippets saved yet.")
