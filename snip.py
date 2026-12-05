@@ -194,7 +194,15 @@ def main():
     elif command == "import":
         if len(args) < 2:
             print("Please enter a file name to import from. Example : snip import backup.json")
-            
+            return
+        source = args[1]
+        if not os.path.isabs(source):
+            source = os.path.join(os.getcwd(), source)
+        if not os.path.exists(source):
+            print(f'File not found : "{source}".')
+            return
+        try:
+            with open()
     elif command == "delete":
         if len(args) < 2:
             print("Please enter a snippet name to delete. Example : snip delete greeting")
