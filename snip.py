@@ -321,7 +321,14 @@ def main():
                 print(f"Imported {added} snippet(s), skipped {skipped}.")
         except (json.JSONDecodeError, OSError):
             print("Error : Could not read import file.")
-    
+    elif command == "rename":
+        if len(args) < 3:
+            print("Please provide old and new names. Example : snip rename old_name new_name")
+            return
+        old_name = args[1]
+        new_name = args[2].strip()
+        if old_name not in data:
+            p
     elif command == "delete":
         if len(args) < 2:
             print("Please enter a snippet name to delete. Example : snip delete greeting")
