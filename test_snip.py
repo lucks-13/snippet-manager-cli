@@ -28,5 +28,14 @@ class TestSnippet(unittest.TestCase):
             snip.main()
         return stdout.getvalue()
 
-    def test_corrupt_file_
+    def test_corrupt_file(self):
+        self.assertEqual(snip.load_data(), {})
+        with open(self.sample_file, "w", encoding = "utf-8") as file:
+            file.write("{bad json")
+        out = self.run_cli(["list"])
+        self.assertIn("could not be read", out.lower())
+        self.assertIn("No snippets saved yet.", out)
+
+    def test_legacy_string_migration(self):
+        
 
