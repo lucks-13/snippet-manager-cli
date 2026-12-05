@@ -337,7 +337,15 @@ def main():
             return
         if new_name in data:
             choice = input(f'Snippet "{new_name}" already exists. Overwrite ? (y/n) : ').strip().lower()
-            
+            if choice not in ("y", "yes"):
+                print("Cancelled.")
+                return
+        entry = dict(data[old_name])
+        entry["updated_at"] = datetime.now().strftime("%Y-%m-%d %H:%M")
+        data[new_name] = entry
+        del data[old_name]
+        if save_data(data):
+            print(f'Renamed snippet "{old_name}" to "{new_name}".')
     elif command == "delete":
         if len(args) < 2:
             print("Please enter a snippet name to delete. Example : snip delete greeting")
