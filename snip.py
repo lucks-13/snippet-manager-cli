@@ -43,4 +43,11 @@ def main():
         if len(args) < 3:
             print('Please provide both a name and text. Example : snip save greeting "Hello there!"')
             return
-        
+        name = args[1]
+        text = " ".join(args[2:])
+        data[name] = text
+        if save_data(data):
+            print(f'Saved snippet "{name}.')
+    elif command == "get":
+        if len(args) < 2:
+            print("Please enter a snippet name. Example : snip get greeting")
