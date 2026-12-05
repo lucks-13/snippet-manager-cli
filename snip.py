@@ -22,8 +22,10 @@ def normalize_entry(entry):
     if isinstance(entry, dict):
         return {
             "text" : str(entry.get("text", "")),
-            "tag" : str()
+            "tag" : str(entry.get("tag", "general")),
+            "updated_at" : str(entry.get("updated_at", ""))
         }
+    return {"text" : "", "tag" : "general", "updated_at" : ""}
 
 def load_data():
     if not os.path.exists(data_file):
@@ -31,7 +33,10 @@ def load_data():
     try:
         with open(data_file, "r", encoding = "utf-8") as file:
             data = json.load(file)
-            return data if isinstance(data, dict) else {}
+            if not isinstance(data, dict):
+                return {}
+            return {name : normalize_entry(val) for name, val in raw}
+
     except (json.JSONDecodeError, OSError):
         print("Notice : Saved snippets file could not be read. Starting fresh.")
         return {}
