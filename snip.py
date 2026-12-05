@@ -188,7 +188,13 @@ def main():
         try:
             with open(target, "w", encoding = "utf-8") as file:
                 json.dump(data, file, indent = 2, ensure_ascii = False)
-            print(f'Exported {len(data)} snippet(s) t')
+            print(f'Exported {len(data)} snippet(s) to "{target}".')
+        except OSError:
+            print("Error : Could not write export file.")
+    elif command == "import":
+        if len(args) < 2:
+            print("Please enter a file name to import from. Example : snip import backup.json")
+            
     elif command == "delete":
         if len(args) < 2:
             print("Please enter a snippet name to delete. Example : snip delete greeting")
