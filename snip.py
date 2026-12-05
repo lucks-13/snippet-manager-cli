@@ -60,7 +60,7 @@ def parse_save_args(raw_args):
             tag = raw_args[i + 1].strip() or "general"
             i += 2
         else:
-            parts.append(raw_args(raw_args[i]))
+            parts.append(raw_args[i])
             i += 1
     return " ".join(parts).strip(), tag
 
@@ -68,6 +68,7 @@ def show_help():
     print("Snippet Manager")
     print('snip save <name> "<text>" [--tag <tag>] => Save a snippet')
     print("snip get <name> => Show a saved snippet")
+    print('snip edit <name> ["<new text>] [--tag <tag>] => Update a snippet')
     print("snip list [--tag <tag>] => List saved snippets")
     print("snip search <word> => Find matching snippets")
     print("snip delete <name> => Remove a saved snippet")
@@ -146,8 +147,7 @@ def main():
             return
         print("Matching snippets : ")
         for name, info in matches:
-            print(f"")
-
+            print(f" - {name} [{info['tag']}]")
     elif command == "delete":
         if len(args) < 2:
             print("Please enter a snippet name to delete. Example : snip delete greeting")
