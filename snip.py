@@ -25,4 +25,8 @@ def save_data(data):
         return False
 
 def show_help():
-    print("Snippet Man")
+    print("Snippet Manager")
+    print('snip save <name> "<text>" => Save a snippet')
+    print("snip get <name> => Show a saved snippet")
+    print("snip list => list all saved snippet names")
+    print()
