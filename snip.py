@@ -75,4 +75,8 @@ def main():
                 print(f'Deleted snippet "{name}".')
         else:
             print(f'No snippet found named "{name}".')
-    
+    else:
+        print(f'Unknown command "{args[0]}". Type "snip help" to see available commands.')
+
+if __name__ == "__main__":
+    main()
