@@ -37,4 +37,10 @@ def main():
     if not args or args[0].lower() in ("help", "-h", "--help"):
         show_help()
         return
-    command = args
+    command = args[0].lower()
+    data = load_data()
+    if command == "save":
+        if len(args) < 3:
+            print('Please provide both a name and text. Example : snip save greeting "Hello there!"')
+            return
+        
