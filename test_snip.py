@@ -24,7 +24,9 @@ class TestSnippet(unittest.TestCase):
     def run_cli(self, argv, inputs = None):
         input_iter = iter(inputs or [])
         stdout = io.StringIO()
-        with patch.object(sys, "argv", ["snip.py"] + argv), \ patch("builtins.input", side_effect = lambda _= "" : next(input_iter, "")), \ patch("sys.stdout", stdout):
+        with patch.object(sys, "argv", ["snip.py"] + argv), \
+             patch("builtins.input", side_effect = lambda _ = "" : next(input_iter, "")), \
+             patch("sys.stdout", stdout):
             snip.main()
         return stdout.getvalue()
 
@@ -54,7 +56,7 @@ class TestSnippet(unittest.TestCase):
         self.run_cli(["save", "git_undo", "git reset --soft HEAD~1", "--tag", "git"])
         get_out = self.run_cli(["get", "git_undo"])
         self.assertIn("git reset --soft HEAD~1", get_out)
-        self.run_cli(["save", "git_undo", "git reset --hard HEAD~1"])
+        self.run_cli(["save", "git_undo", "git reset --hard HEAD~1", "--tag", "git"], inputs = ["y"])
         self.assertEqual(snip.load_data()["git_undo"]["text"], "git reset --hard HEAD~1")
         tag_list_out = self.run_cli(["list", "--tag", "git"])
         self.assertIn("git_undo", tag_list_out)
@@ -66,8 +68,8 @@ class TestSnippet(unittest.TestCase):
         self.assertNotIn("git_undo", snip.load_data())
         self.assertIn("No snippet found", self.run_cli(["get", "git_undo"]))
         import_out = self.run_cli(["import", backup_path])
-        self.assertIn("Impo")
-
+        self.assertIn("Imported 1 snippet(s)", import_out)
+        self.assertIn("git_undo", snip.load_data())
 
 if __name__ == "__main__":
     unittest.main()
