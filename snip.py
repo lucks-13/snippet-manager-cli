@@ -70,7 +70,11 @@ def main():
             return
         name = args[1]
         text = " ".join(args[2:])
-        data[name] = text
+        data[name] = {
+            "text" : text,
+            "tag" : "general",
+            "updated_at" : datetime.now().strftime("%Y-%m-%d %H:%M")
+        }
         if save_data(data):
             print(f'Saved snippet "{name}".')
     elif command == "get":
@@ -79,8 +83,10 @@ def main():
             return
         name = args[1]
         if name in data:
-            snip_text = data[name]
-            print()
+            snip_text = data[name]["text"]
+            print(snip_text)
+            if copy_to_clipboard(snip_text):
+                print("( Copied to clipboard )")
         else:
             print(f'No snippet found named "{name}".')
     elif command == "list":
