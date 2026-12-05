@@ -2,7 +2,12 @@ import json
 import os
 import sys
 
-data_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "snippets.json")
+if getattr(sys, "frozen", False):
+    base_dir = os.path.dirname(sys.executable)
+else:
+    base_dir = os.path.dirname(os.path.abspath(__file__))
+
+data_file = os.path.join(base_dir, "snippets.json")
 
 def load_data():
     if not os.path.exists(data_file):
@@ -47,7 +52,7 @@ def main():
         text = " ".join(args[2:])
         data[name] = text
         if save_data(data):
-            print(f'Saved snippet "{name}.')
+            print(f'Saved snippet "{name}".')
     elif command == "get":
         if len(args) < 2:
             print("Please enter a snippet name. Example : snip get greeting")
