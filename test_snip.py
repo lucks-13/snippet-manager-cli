@@ -24,5 +24,9 @@ class TestSnippet(unittest.TestCase):
     def run_cli(self, argv, inputs = None):
         input_iter = iter(inputs or [])
         stdout = io.StringIO()
-        with patch.object(sys, "argv", ["snip.py"] + argv), \
+        with patch.object(sys, "argv", ["snip.py"] + argv), \ patch("builtins.input", side_effect = lambda _= "" : next(input_iter, "")), \ patch("sys.stdout", stdout):
+            snip.main()
+        return stdout.getvalue()
+
+    def test_corrupt_file_
 
