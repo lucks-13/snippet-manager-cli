@@ -93,10 +93,6 @@ def main():
                 return
         text, tag = parse_save_args(args[2:])
         if not text:
-            
-        if len(args) >= 3:
-            text = " ".join(args[2:])
-        else:
             text = input("Enter snippet text : ").strip()
             if not text:
                 print("Snippet text cannot be empty.")
@@ -108,7 +104,6 @@ def main():
         }
         if save_data(data):
             print(f'Saved snippet "{name}".')
-
     elif command == "get":
         if len(args) < 2:
             print("Please enter a snippet name. Example : snip get greeting")
