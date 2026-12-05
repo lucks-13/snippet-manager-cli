@@ -1,6 +1,12 @@
 # Snippet Manager CLI
 
-Hello everyone! this is my simple cli project for anyone who wants quick copy 
+Hello everyone! this is my simple cli project for anyone who wants quick copy paste snippets withot opening a heavy app
+
+# What my project does
+
+A portable cli tool which saves text snippets with tags and timestamps in snippets.json also copies snippets straight to the clipboard when retrived, lets you search, edit and filter by tag you can also exports / imports backups
+
+#
 
 # Ai Disclosure
 
