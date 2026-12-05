@@ -92,7 +92,16 @@ def run_menu():
         if choice == "1":
             name = input("Snippet name : ").strip()
             if name in data:
-                snip_te
+                snip_text = data[name]["text"]
+                print(snip_text)
+                if copy_to_clipboard(snip_text):
+                    print("( Copied to clipboard )")
+            else:
+                print(f'No snippet found named "{name}".')
+        elif choice == "2":
+            name = input("Snippet name : ").strip()
+            if not name:
+                print("Name cann")
 
 
 def main():
