@@ -51,3 +51,12 @@ def main():
     elif command == "get":
         if len(args) < 2:
             print("Please enter a snippet name. Example : snip get greeting")
+            return
+        name = args[1]
+        if name in data:
+            print(data[name])
+        else:
+            print(f'No snippet found named "{name}".')
+    elif command == "list":
+        if not data:
+            print("No sni")
