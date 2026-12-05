@@ -131,7 +131,15 @@ def main():
             return
         print("Saved snippets : ")
         for name, info in items:
-            print(f" - {}")
+            print(f" - {name} [{info['tag']}]")
+    elif command == "search":
+        if len(args) < 2:
+            print("Please enter a word to search. Example : snip search hello")
+            return
+        query = " ".join(args[1:]).strip().lower()
+        matches = [
+            
+        ]
 
     elif command == "delete":
         if len(args) < 2:
