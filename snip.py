@@ -60,13 +60,15 @@ def parse_save_args(raw_args):
             tag = raw_args[i + 1].strip() or "general"
             i += 2
         else:
-            parts.append
+            parts.append(raw_args(raw_args[i]))
+            i += 1
+    return " ".join(parts).strip(), tag
 
 def show_help():
     print("Snippet Manager")
-    print('snip save <name> "<text>" => Save a snippet')
+    print('snip save <name> "<text>" [--tag <tag>] => Save a snippet')
     print("snip get <name> => Show a saved snippet")
-    print("snip list => List all saved snippet names")
+    print("snip list [--tag <tag>] => List saved snippets")
     print("snip delete <name> => Remove a saved snippet")
     print("snip help => To Show this guide")
 
