@@ -2,6 +2,8 @@
 
 Hello everyone! this is my simple cli project for anyone who wants quick copy paste snippets withot opening a heavy app
 
+this project sits on the terminal so that developer with easily use it without switching to other application. the main goal of this project is to quickly store and access code as its stores them in a file which can be transfered to other system so you can continue
+
 # What my project does
 
 A portable cli tool which saves text snippets with tags and timestamps in snippets.json also copies snippets straight to the clipboard when retrived, lets you search, edit and filter by tag you can also exports / imports backups
@@ -72,7 +74,6 @@ snip help
 
 * handling missing or broken files safely
 * copying text straight to the clipboard using windows built in clipboard command
-* 
 
 # Ai Disclosure
 
