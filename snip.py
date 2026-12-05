@@ -178,6 +178,13 @@ def main():
         print("Matching snippets : ")
         for name, info in matches:
             print(f" - {name} [{info['tag']}]")
+    elif command == "export":
+        if len(args) < 2:
+            print("Please enter a file name to export to. Example : snip export backup.json")
+            return
+        target = args[1]
+        if not os.path.isabs(target):
+            target = os.path.join(os.getcwd())
     elif command == "delete":
         if len(args) < 2:
             print("Please enter a snippet name to delete. Example : snip delete greeting")
