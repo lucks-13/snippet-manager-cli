@@ -128,8 +128,16 @@ def run_menu():
                 for name, info in data.items():
                     print(f" - {name} [{info['tag']}]")
         elif choice == "4":
-            query = input("Search word : ").strip()
-
+            query = input("Search word : ").strip().lower()
+            if not query:
+                print("Please enter a search word.")
+                continue
+            matches = [
+                (name, info) for name, info in data.items()
+                if query in name.lower() or query in info["text"].lower() or query in info["tag"].lower()
+            ]
+            if not matches:
+                
 
 def main():
     args = sys.argv[1:]
