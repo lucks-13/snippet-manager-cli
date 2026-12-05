@@ -72,8 +72,13 @@ def main():
             return
         name = args[1]
         if name in data:
-            choice = input(f'Snipp')
-        text = " ".join(args[2:])
+            choice = input(f'Snippet "{name}" already exists. Overwrite ? (y/n) : ').strip().lower()
+            if choice not in ("y", "yes"):
+                print("Cancelled.")
+                return
+        if len(args) >= 3:
+            text = " ".join(args[2:])
+        else
         data[name] = {
             "text" : text,
             "tag" : "general",
