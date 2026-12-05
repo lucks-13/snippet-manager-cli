@@ -143,7 +143,12 @@ def run_menu():
                 for name, info in matches:
                     print(f" - {name} [{info['tag']}]")
         elif choice == "5":
-            name = input("S")
+            name = input("Snippet name to edit : ").strip()
+            if name not in data:
+                print(f'No snippet found named "{name}".')
+                continue
+            current = data[name]
+            entered = input("New text ( press enter to )")
 
 def main():
     args = sys.argv[1:]
