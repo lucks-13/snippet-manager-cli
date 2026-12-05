@@ -80,7 +80,6 @@ def main():
         return
     command = args[0].lower()
     data = load_data()
-
     if command == "save":
         if len(args) < 2:
             print('Please enter a snippet name. Example : snip save greeting "Hello there!"')
@@ -120,9 +119,11 @@ def main():
         if not data:
             print("No snippets saved yet.")
             return
-        print("Saved snippets : ")
-        for name in data:
-            print(f" - {name}")
+        filter_tag = None
+        if len(args) >= 3 and args[1] == "--tag":
+            filter_tag = args[2].strip().lower()
+        it
+
     elif command == "delete":
         if len(args) < 2:
             print("Please enter a snippet name to delete. Example : snip delete greeting")
