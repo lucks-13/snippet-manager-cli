@@ -26,6 +26,15 @@ snip save greeting "Hello there!"
 snip save git_undo "git reset --soft HEAD~1" --tag git
 snip save standup
 ```
+if you omit the snippet text [ as in `snip save standup` ] snip prompts you interactively for the text
+
+if a snippet with that name already exists it as (y/n) before overwriting
+
+* get a snippet ( prints and copies to clipboard )
+```
+snip get greeting
+```
+* edit a 
 
 
 # Ai Disclosure
