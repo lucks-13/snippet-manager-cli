@@ -58,6 +58,15 @@ class TestSnippet(unittest.TestCase):
         self.assertEqual(snip.load_data()["git_undo"]["text"], "git reset --hard HEAD~1")
         tag_list_out = self.run_cli(["list", "--tag", "git"])
         self.assertIn("git_undo", tag_list_out)
+        search_out = self.run_cli(["search", "hard"])
+        self.assertIn("git_undo", search_out)
+        self.run_cli(["export", backup_path])
+        self.assertTrue(os.path.exists(backup_path))
+        self.run_cli(["delete", "git_undo"])
+        self.assertNotIn("git_undo", snip.load_data())
+        self.assertIn("No snippet found", self.run_cli(["get", "git_undo"]))
+        import_out = self.run_cli(["import", backup_path])
+        self.assertIn("Impo")
 
 
 if __name__ == "__main__":
