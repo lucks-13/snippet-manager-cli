@@ -116,8 +116,19 @@ def run_menu():
             data[name] = {
                 "text" : text,
                 "tag" : tag,
-                "updated_at" : datetime.now().strftime("%Y-%m-%d %H:")
+                "updated_at" : datetime.now().strftime("%Y-%m-%d %H:%M")
             }
+            if save_data(data):
+                print(f'Saved snippet "{name}".')
+        elif choice == "3":
+            if not data:
+                print("No snippets saved yet.")
+            else:
+                print("Saved snippets : ")
+                for name, info in data.items():
+                    print(f" - {name} [{info['tag']}]")
+        elif choice == "4":
+            query = input("Search word : ").strip()
 
 
 def main():
