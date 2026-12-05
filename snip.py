@@ -101,7 +101,14 @@ def run_menu():
         elif choice == "2":
             name = input("Snippet name : ").strip()
             if not name:
-                print("Name cann")
+                print("Name cannot be empty.")
+                continue
+            if name in data:
+                overwrite = input(f'Snippet "{name}" already exists. Overwrite ? (y/n) : ').strip().lower()
+                if overwrite not in ("y", "yes"):
+                    print("Cancelled.")
+                    continue
+            text = input("Snippet text ")
 
 
 def main():
