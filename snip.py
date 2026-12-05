@@ -78,7 +78,11 @@ def main():
                 return
         if len(args) >= 3:
             text = " ".join(args[2:])
-        else
+        else:
+            text = 
+            if not text:
+                print("Snippet text cannot be empty.")
+                return
         data[name] = {
             "text" : text,
             "tag" : "general",
