@@ -9,6 +9,15 @@ else:
 
 data_file = os.path.join(base_dir, "snippets.json")
 
+def copy_to_clipboard(text):
+    try:
+        subprocess.run(["clip"], input = text, text = True, encoding = "utf-8", check = True)
+        return True
+    except OSError:
+        return False
+
+
+
 def load_data():
     if not os.path.exists(data_file):
         return {}
