@@ -328,7 +328,16 @@ def main():
         old_name = args[1]
         new_name = args[2].strip()
         if old_name not in data:
-            p
+            print(f'No snippet found named "{old_name}".')
+            return
+        if not new_name:
+            print("New snippet name cannot be empty.")
+        if old_name == new_name:
+            print("Old and new names are the same.")
+            return
+        if new_name in data:
+            choice = input(f'Snippet "{new_name}" already exists. Overwrite ? (y/n) : ').strip().lower()
+            
     elif command == "delete":
         if len(args) < 2:
             print("Please enter a snippet name to delete. Example : snip delete greeting")
