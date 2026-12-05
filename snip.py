@@ -28,5 +28,13 @@ def show_help():
     print("Snippet Manager")
     print('snip save <name> "<text>" => Save a snippet')
     print("snip get <name> => Show a saved snippet")
-    print("snip list => list all saved snippet names")
-    print()
+    print("snip list => List all saved snippet names")
+    print("snip delete <name> => Remove a saved snippet")
+    print("snip help => To Show this guide")
+
+def main():
+    args = sys.argv[1:]
+    if not args or args[0].lower() in ("help", "-h", "--help"):
+        show_help()
+        return
+    command = args
