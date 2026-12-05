@@ -69,6 +69,7 @@ def show_help():
     print('snip save <name> "<text>" [--tag <tag>] => Save a snippet')
     print("snip get <name> => Show a saved snippet")
     print("snip list [--tag <tag>] => List saved snippets")
+    print("snip search <word> => Find matching snippets")
     print("snip delete <name> => Remove a saved snippet")
     print("snip help => To Show this guide")
 
@@ -79,6 +80,7 @@ def main():
         return
     command = args[0].lower()
     data = load_data()
+
     if command == "save":
         if len(args) < 2:
             print('Please enter a snippet name. Example : snip save greeting "Hello there!"')
@@ -89,6 +91,9 @@ def main():
             if choice not in ("y", "yes"):
                 print("Cancelled.")
                 return
+        text, tag = parse_save_args(args[2:])
+        if not text:
+            
         if len(args) >= 3:
             text = " ".join(args[2:])
         else:
@@ -103,6 +108,7 @@ def main():
         }
         if save_data(data):
             print(f'Saved snippet "{name}".')
+
     elif command == "get":
         if len(args) < 2:
             print("Please enter a snippet name. Example : snip get greeting")
