@@ -136,7 +136,14 @@ def main():
             if entered:
                 new_text = entered
         if has_tag_flag:
-            
+            new_tag = parsed_tag
+        data[name] = {
+            "text" : new_text,
+            "tag" : new_tag,
+            "updated_at" : datetime.now().strftime("%Y-%m-%d %H:%M")
+        }
+        if save_data(data):
+            p
     elif command == "list":
         if not data:
             print("No snippets saved yet.")
