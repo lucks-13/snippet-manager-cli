@@ -9,10 +9,11 @@ this project sits on the terminal so that developer with easily use it without s
 A portable cli tool which saves text snippets with tags and timestamps in snippets.json also copies snippets straight to the clipboard when retrived, lets you search, edit and filter by tag you can also exports / imports backups.
 
 # How to run this project
-``
+
+```
 git clone https://github.com/lucks-13/snippet-manager-cli.git
 cd snippet-manager-cli
-``
+```
 ```
 python snip.py help
 ```
