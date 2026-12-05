@@ -184,7 +184,11 @@ def main():
             return
         target = args[1]
         if not os.path.isabs(target):
-            target = os.path.join(os.getcwd())
+            target = os.path.join(os.getcwd(), target)
+        try:
+            with open(target, "w", encoding = "utf-8") as file:
+                json.dump(data, file, indent = 2, ensure_ascii = False)
+            print(f'Exported {len(data)} snippet(s) t')
     elif command == "delete":
         if len(args) < 2:
             print("Please enter a snippet name to delete. Example : snip delete greeting")
