@@ -122,7 +122,13 @@ def main():
             return
         name = args[1]
         if name not in data:
-            print(f'No snippet found named "{}".')
+            print(f'No snippet found named "{name}".')
+            return
+        current = data[name]
+        new_text = current["text"]
+        new_tag = current["tag"]
+        has_tag_flag = "--tag" in args[2:]
+        parsed_text, parsed_tag = 
     elif command == "list":
         if not data:
             print("No snippets saved yet.")
