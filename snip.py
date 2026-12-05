@@ -16,7 +16,7 @@ def copy_to_clipboard(text):
     except OSError:
         return False
 
-
+def normalize_entry()
 
 def load_data():
     if not os.path.exists(data_file):
