@@ -34,7 +34,36 @@ if a snippet with that name already exists it as (y/n) before overwriting
 ```
 snip get greeting
 ```
-* edit a 
+* edit a snippet
+```
+snip edit greeting "Hi there!"
+snip edit greeting --tag personal
+snip edit greeting
+```
+* list saved snippets ( all or by tag )
+```
+snip list
+snip list --tag git
+```
+* search snippets
+```
+snip search reset
+```
+* export and import backups
+```
+snip export backup.json
+snip import backup.json
+```
+* Delete a snippet
+```
+snip delete greeting
+```
+* show help
+```
+snip help
+```
+
+
 
 
 # Ai Disclosure
