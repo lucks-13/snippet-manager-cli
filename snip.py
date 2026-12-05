@@ -148,7 +148,13 @@ def run_menu():
                 print(f'No snippet found named "{name}".')
                 continue
             current = data[name]
-            entered = input("New text ( press enter to )")
+            entered = input("New text ( press enter to keep current ) : ").strip()
+            new_text = entered if entered else current["text"]
+            entered_tag = input("New tag ( press enter to keep current ) : ").strip()
+            new_tag = entered_tag if entered_tag else current["tag"]
+            data[name] = {
+                "text" : n
+            }
 
 def main():
     args = sys.argv[1:]
