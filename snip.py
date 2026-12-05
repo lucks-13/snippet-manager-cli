@@ -79,6 +79,12 @@ def show_help():
 
 def run_menu():
     while True:
+        data = load_data()
+        print("\nSnippet Menu")
+        print("1. Get snippet ( copies to clipboard )")
+        print("2. Save snippet")
+        print("3. List snippets")
+        print("4. Se")
 
 
 def main():
@@ -88,7 +94,8 @@ def main():
         return
     command = args[0].lower()
     if command == "menu":
-        
+        run_menu()
+        return
     data = load_data()
     if command == "save":
         if len(args) < 2:
