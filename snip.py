@@ -12,5 +12,10 @@ def load_data():
             data = json.load(file)
             return data if isinstance(data, dict) else {}
     except (json.JSONDecodeError, OSError):
-        print()
+        print("Notice : Saved snippets file could not be read. Starting fresh.")
         return {}
+
+def save_data(data):
+    try:
+        with open(data_file, "w", encoding = "utf-8") as file:
+            []
