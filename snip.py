@@ -153,8 +153,20 @@ def run_menu():
             entered_tag = input("New tag ( press enter to keep current ) : ").strip()
             new_tag = entered_tag if entered_tag else current["tag"]
             data[name] = {
-                "text" : n
+                "text" : new_text,
+                "tag" : new_tag,
+                "updated_at" : datetime.now().strftime("%Y-%m-%d %H:%M")
             }
+            if save_data(data):
+                print(f'Updated snippet "{name}".')
+        elif choice == "6":
+            name = input("Snippet name to delete : ").strip()
+            if name in data:
+                del data[name]
+                if save_data(data):
+                    print(f'Deleted snippet "{name}".')
+            else:
+                print(f'No snippet found ')
 
 def main():
     args = sys.argv[1:]
