@@ -51,7 +51,14 @@ class TestSnippet(unittest.TestCase):
 
     def test_e2e(self):
         backup_path = os.path.join(self.temp_dir.name, "backup.json")
-        self.run_cli(["save", "git_undo", "git_undo", "git reset --soft HEAD"])
+        self.run_cli(["save", "git_undo", "git reset --soft HEAD~1", "--tag", "git"])
+        get_out = self.run_cli(["get", "git_undo"])
+        self.assertIn("git reset --soft HEAD~1", get_out)
+        self.run_cli(["save", "git_undo", "git reset --hard HEAD~1"])
+        self.assertEqual(snip.load_data()["git_undo"]["text"], "git reset --hard HEAD~1")
+        tag_list_out = self.run_cli(["list", "--tag", "git"])
+        self.assertIn("git_undo", tag_list_out)
+
 
 if __name__ == "__main__":
     unittest.main()
