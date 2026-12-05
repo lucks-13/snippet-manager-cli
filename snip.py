@@ -84,7 +84,15 @@ def run_menu():
         print("1. Get snippet ( copies to clipboard )")
         print("2. Save snippet")
         print("3. List snippets")
-        print("4. Se")
+        print("4. Search snippets")
+        print("5. Edit snippet")
+        print("6. Delete snippet")
+        print("7. Exit")
+        choice = input("Choose ( 1- 7 ) : ").strip()
+        if choice == "1":
+            name = input("Snippet name : ").strip()
+            if name in data:
+                snip_te
 
 
 def main():
