@@ -12,4 +12,17 @@ class TestSnippet(unittest.TestCase):
         self.temp_dir = tempfile.TemporaryDirectory()
         self.sample_file = os.path.join(self.temp_dir.name, "snippets.json")
         self.data_patcher = patch.object(snip, "data_file", self.sample_file)
-        self.cl
+        self.clip_patcher = patch.object(snip, "copy_to_clipboard", return_value = True)
+        self.data_patcher.start()
+        self.clip_patcher.start()
+    
+    def tearDown(self):
+        self.clip_patcher.stop()
+        self.data_patcher.stop()
+        self.temp_dir.cleanup()
+
+    def run_cli(self, argv, inputs = None):
+        input_iter = iter(inputs or [])
+        stdout = io.StringIO()
+        with patch.object(sys, "argv", ["snip.py"] + argv), \
+
