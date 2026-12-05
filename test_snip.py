@@ -37,5 +37,15 @@ class TestSnippet(unittest.TestCase):
         self.assertIn("No snippets saved yet.", out)
 
     def test_legacy_string_migration(self):
-        
+        with open(self.sample_file, "w", encoding = "utf-8") as file:
+            json.dump({"old_note" : "Plain text"}, file)
+        loaded = snip.load_data()
+        self.assertEqual(loaded["old_note"]["text"], "Plain text")
+        self.assertEqual(loaded["old_note"]["tag"], "general")
+
+    def test_overwrite(self):
+        self.run_cli(["save", "greet", "First text"])
+        out = self.run_cli(["save", "greet", "Second text"], inputs = ["n"])
+        self.assertIn("Cancelled.", out)
+        self.
 
