@@ -202,7 +202,15 @@ def main():
             print(f'File not found : "{source}".')
             return
         try:
-            with open()
+            with open(source, "r", encoding = "utf-8") as file:
+                imported_raw = json.load(file)
+            if not isinstance(imported_raw, dict):
+                print("Error : Backup file format is not valid.")
+                return
+            added = 0
+            skipped = 0
+            for name, raw_val in imported_raw.items():
+                if name 
     elif command == "delete":
         if len(args) < 2:
             print("Please enter a snippet name to delete. Example : snip delete greeting")
