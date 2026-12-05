@@ -18,4 +18,11 @@ def load_data():
 def save_data(data):
     try:
         with open(data_file, "w", encoding = "utf-8") as file:
-            []
+            json.dump(data, file, indent = 2, ensure_ascii = False)
+        return True
+    except OSError:
+        print("Error : Could not save your snippets to disk.")
+        return False
+
+def show_help():
+    print("Snippet Man")
