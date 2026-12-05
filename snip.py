@@ -72,6 +72,7 @@ def show_help():
     print("snip list [--tag <tag>] => List saved snippets")
     print("snip search <word> => Find matching snippets")
     print("snip delete <name> => Remove a saved snippet")
+    print
     print("snip help => To Show this guide")
 
 def main():
@@ -143,7 +144,7 @@ def main():
             "updated_at" : datetime.now().strftime("%Y-%m-%d %H:%M")
         }
         if save_data(data):
-            p
+            print(f'Updated snippet "{name}".')
     elif command == "list":
         if not data:
             print("No snippets saved yet.")
