@@ -66,7 +66,7 @@ class TestSnippet(unittest.TestCase):
         self.assertIn("Renamed snippet", rename_out)
         self.assertNotIn("git_undo", snip.load_data())
         self.assertIn("git_undo_soft", snip.load_data())
-        
+        self.
 
         self.assertNotIn("git_undo", snip.load_data())
         self.assertIn("No snippet found", self.run_cli(["get", "git_undo"]))
