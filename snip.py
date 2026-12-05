@@ -211,7 +211,15 @@ def main():
             skipped = 0
             for name, raw_val in imported_raw.items():
                 if name in data:
-                    choice = input(f'Snippet "{name}" already exists. Overwrite ? (y/n) : ')
+                    choice = input(f'Snippet "{name}" already exists. Overwrite ? (y/n) : ').strip().lower()
+                    if choice not in ("y", "yes"):
+                        skipped += 1
+                        continue
+                data[name] = normalize_entry(raw_val)
+                added += 1
+            if save_data(data):
+                print(f"Imported {added} snippet(s), skipped {skipped}.")
+        except (json.JSONDecodeError, OSError)
 
     elif command == "delete":
         if len(args) < 2:
