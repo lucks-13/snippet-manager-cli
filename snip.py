@@ -1,6 +1,8 @@
 import json
 import os
 import sys
+import subprocess
+from datetime import datetime
 
 if getattr(sys, "frozen", False):
     base_dir = os.path.dirname(sys.executable)
@@ -65,10 +67,12 @@ def main():
     command = args[0].lower()
     data = load_data()
     if command == "save":
-        if len(args) < 3:
-            print('Please provide both a name and text. Example : snip save greeting "Hello there!"')
+        if len(args) < 2:
+            print('Please enter a snippet name. Example : snip save greeting "Hello there!"')
             return
         name = args[1]
+        if name in data:
+            choice = input(f'Snipp')
         text = " ".join(args[2:])
         data[name] = {
             "text" : text,
