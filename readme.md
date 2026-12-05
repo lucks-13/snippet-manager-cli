@@ -40,6 +40,11 @@ snip edit greeting "Hi there!"
 snip edit greeting --tag personal
 snip edit greeting
 ```
+* Rename a snippet
+```
+snip rename git_undo git_undo_soft
+```
+
 * list saved snippets ( all or by tag )
 ```
 snip list
@@ -65,9 +70,9 @@ snip help
 
 # What i have learned
 
+* handling missing or broken files safely
+* copying text straight to the clipboard using windows built in clipboard command
 * 
-
-
 
 # Ai Disclosure
 
