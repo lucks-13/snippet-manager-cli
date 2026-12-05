@@ -166,7 +166,11 @@ def run_menu():
                 if save_data(data):
                     print(f'Deleted snippet "{name}".')
             else:
-                print(f'No snippet found ')
+                print(f'No snippet found named "{name}".')
+        elif choice == "7":
+            break
+        else:
+            print("Invalid choice. Enter 1 - 7.")
 
 def main():
     args = sys.argv[1:]
