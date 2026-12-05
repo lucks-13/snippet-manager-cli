@@ -122,7 +122,12 @@ def main():
         filter_tag = None
         if len(args) >= 3 and args[1] == "--tag":
             filter_tag = args[2].strip().lower()
-        it
+        items = [
+            (name, info) for name, info in data.items()
+            if not filter_tag or info["tag"].lower() == filter_tag
+        ]
+        if not items:
+            print("No m")
 
     elif command == "delete":
         if len(args) < 2:
