@@ -47,5 +47,11 @@ class TestSnippet(unittest.TestCase):
         self.run_cli(["save", "greet", "First text"])
         out = self.run_cli(["save", "greet", "Second text"], inputs = ["n"])
         self.assertIn("Cancelled.", out)
-        self.
+        self.assertEqual(snip.load_data()["greet"]["text"], "First text")
 
+    def test_e2e(self):
+        backup_path = os.path.join(self.temp_dir.name, "backup.json")
+        self.run_cli(["save", "git_undo", "git_undo", "git reset --soft HEAD"])
+
+if __name__ == "__main__":
+    unittest.main()
