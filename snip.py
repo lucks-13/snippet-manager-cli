@@ -138,8 +138,15 @@ def main():
             return
         query = " ".join(args[1:]).strip().lower()
         matches = [
-            
+            (name, info) for name, info in data.items()
+            if query in name.lower() or query in info["text"].lower() or query in info["tag"].lower()
         ]
+        if not matches:
+            print(f'No snippets matching "{query}".')
+            return
+        print("Matching snippets : ")
+        for name, info in matches:
+            print(f"")
 
     elif command == "delete":
         if len(args) < 2:
