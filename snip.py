@@ -108,7 +108,16 @@ def run_menu():
                 if overwrite not in ("y", "yes"):
                     print("Cancelled.")
                     continue
-            text = input("Snippet text ")
+            text = input("Snippet text : ").strip()
+            if not text:
+                print("Snippet text cannot be empty.")
+                continue
+            tag = input("Tag ( press enter for general ) : ").strip() or "general"
+            data[name] = {
+                "text" : text,
+                "tag" : tag,
+                "updated_at" : datetime.now().strftime("%Y-%m-%d %H:")
+            }
 
 
 def main():
