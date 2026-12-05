@@ -70,6 +70,7 @@ def show_help():
     print('snip save <name> "<text>" [--tag <tag>] => Save a snippet')
     print("snip get <name> => Show a saved snippet")
     print('snip edit <name> ["<new text>"] [--tag <tag>] => Update a snippet')
+    print("snip rename <old_name> <new_name> => Rename a saved snippet")
     print("snip list [--tag <tag>] => List saved snippets")
     print("snip search <word> => Find matching snippets")
     print("snip delete <name> => Remove a saved snippet")
@@ -320,6 +321,7 @@ def main():
                 print(f"Imported {added} snippet(s), skipped {skipped}.")
         except (json.JSONDecodeError, OSError):
             print("Error : Could not read import file.")
+    
     elif command == "delete":
         if len(args) < 2:
             print("Please enter a snippet name to delete. Example : snip delete greeting")

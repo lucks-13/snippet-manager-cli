@@ -63,6 +63,9 @@ snip delete greeting
 snip help
 ```
 
+# What i have learned
+
+* 
 
 
 
