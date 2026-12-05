@@ -51,7 +51,16 @@ def save_data(data):
         print("Error : Could not save your snippets to disk.")
         return False
 
-def parse_save_
+def parse_save_args(raw_args):
+    tag = "general"
+    parts = []
+    i = 0
+    while i < len(raw_args):
+        if raw_args[i] == "--tag" and i + 1 < len(raw_args):
+            tag = raw_args[i + 1].strip() or "general"
+            i += 2
+        else:
+            parts.append
 
 def show_help():
     print("Snippet Manager")
