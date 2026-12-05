@@ -210,7 +210,9 @@ def main():
             added = 0
             skipped = 0
             for name, raw_val in imported_raw.items():
-                if name 
+                if name in data:
+                    choice = input(f'Snippet "{name}" already exists. Overwrite ? (y/n) : ')
+
     elif command == "delete":
         if len(args) < 2:
             print("Please enter a snippet name to delete. Example : snip delete greeting")
