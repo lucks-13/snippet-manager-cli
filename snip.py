@@ -99,7 +99,7 @@ def main():
                 return
         data[name] = {
             "text" : text,
-            "tag" : "general",
+            "tag" : tag,
             "updated_at" : datetime.now().strftime("%Y-%m-%d %H:%M")
         }
         if save_data(data):
@@ -116,6 +116,13 @@ def main():
                 print("( Copied to clipboard )")
         else:
             print(f'No snippet found named "{name}".')
+    elif command == "edit":
+        if len(args) < 2:
+            print("Please enter a snippet name to edit. Example : snip edit greeting")
+            return
+        name = args[1]
+        if name not in data:
+            print(f'No snippet found named "{}".')
     elif command == "list":
         if not data:
             print("No snippets saved yet.")
