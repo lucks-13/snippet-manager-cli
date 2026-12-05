@@ -6,7 +6,27 @@ Hello everyone! this is my simple cli project for anyone who wants quick copy pa
 
 A portable cli tool which saves text snippets with tags and timestamps in snippets.json also copies snippets straight to the clipboard when retrived, lets you search, edit and filter by tag you can also exports / imports backups
 
-#
+# How to run this project
+``
+git clone https://github.com/lucks-13/snippet-manager-cli.git
+cd snippet-manager-cli
+``
+```
+python snip.py help
+```
+
+# Availabe comments
+* Open the interactive Menu
+```
+snip menu
+```
+* Save a snippet
+```
+snip save greeting "Hello there!"
+snip save git_undo "git reset --soft HEAD~1" --tag git
+snip save standup
+```
+
 
 # Ai Disclosure
 
