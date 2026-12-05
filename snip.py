@@ -35,8 +35,7 @@ def load_data():
             data = json.load(file)
             if not isinstance(data, dict):
                 return {}
-            return {name : normalize_entry(val) for name, val in raw}
-
+            return {name : normalize_entry(val) for name, val in data.items()}
     except (json.JSONDecodeError, OSError):
         print("Notice : Saved snippets file could not be read. Starting fresh.")
         return {}
@@ -80,7 +79,8 @@ def main():
             return
         name = args[1]
         if name in data:
-            print(data[name])
+            snip_text = data[name]
+            print()
         else:
             print(f'No snippet found named "{name}".')
     elif command == "list":
