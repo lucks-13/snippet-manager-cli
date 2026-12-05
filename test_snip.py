@@ -66,8 +66,10 @@ class TestSnippet(unittest.TestCase):
         self.assertIn("Renamed snippet", rename_out)
         self.assertNotIn("git_undo", snip.load_data())
         self.assertIn("git_undo_soft", snip.load_data())
-        self.
-
+        self.run_cli(["rename", "git_undo_soft", "git_undo"])
+        self.run_cli(["export", backup_path])
+        self.assertTrue(os.path.exists(backup_path))
+        self.run_cli(["delete", "git_undo"])
         self.assertNotIn("git_undo", snip.load_data())
         self.assertIn("No snippet found", self.run_cli(["get", "git_undo"]))
         import_out = self.run_cli(["import", backup_path])

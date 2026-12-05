@@ -332,6 +332,7 @@ def main():
             return
         if not new_name:
             print("New snippet name cannot be empty.")
+            return
         if old_name == new_name:
             print("Old and new names are the same.")
             return
