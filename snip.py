@@ -51,6 +51,8 @@ def save_data(data):
         print("Error : Could not save your snippets to disk.")
         return False
 
+def parse_save_
+
 def show_help():
     print("Snippet Manager")
     print('snip save <name> "<text>" => Save a snippet')
@@ -79,7 +81,7 @@ def main():
         if len(args) >= 3:
             text = " ".join(args[2:])
         else:
-            text = 
+            text = input("Enter snippet text : ").strip()
             if not text:
                 print("Snippet text cannot be empty.")
                 return
