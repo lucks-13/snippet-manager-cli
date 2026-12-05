@@ -5,4 +5,12 @@ import sys
 data_file = os.path.join(os.path.dirname(os.path.abspath(__file__)), "snippets.json")
 
 def load_data():
-    if 
+    if not os.path.exists(data_file):
+        return {}
+    try:
+        with open(data_file, "r", encoding = "utf-8") as file:
+            data = json.load(file)
+            return data if isinstance(data, dict) else {}
+    except (json.JSONDecodeError, OSError):
+        print()
+        return {}
