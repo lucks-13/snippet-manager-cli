@@ -66,4 +66,13 @@ def main():
             print(f" - {name}")
     elif command == "delete":
         if len(args) < 2:
-            print("Please enter a snippet name to delete. Example : ")
+            print("Please enter a snippet name to delete. Example : snip delete greeting")
+            return
+        name = args[1]
+        if name in data:
+            del data[name]
+            if save_data(data):
+                print(f'Deleted snippet "{name}".')
+        else:
+            print(f'No snippet found named "{name}".')
+    
