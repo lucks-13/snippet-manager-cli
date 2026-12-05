@@ -16,7 +16,14 @@ def copy_to_clipboard(text):
     except OSError:
         return False
 
-def normalize_entry()
+def normalize_entry(entry):
+    if isinstance(entry, str):
+        return {"text" : entry, "tag" : "general", "updated_at" : ""}
+    if isinstance(entry, dict):
+        return {
+            "text" : str(entry.get("text", "")),
+            "tag" : str()
+        }
 
 def load_data():
     if not os.path.exists(data_file):
