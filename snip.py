@@ -66,6 +66,7 @@ def parse_save_args(raw_args):
 
 def show_help():
     print("Snippet Manager")
+    print("snip menu => Open interactive menu")
     print('snip save <name> "<text>" [--tag <tag>] => Save a snippet')
     print("snip get <name> => Show a saved snippet")
     print('snip edit <name> ["<new text>"] [--tag <tag>] => Update a snippet')
@@ -76,12 +77,18 @@ def show_help():
     print("snip import <file.json> => Load snippets from a backup file")
     print("snip help => To Show this guide")
 
+def run_menu():
+    while True:
+
+
 def main():
     args = sys.argv[1:]
     if not args or args[0].lower() in ("help", "-h", "--help"):
         show_help()
         return
     command = args[0].lower()
+    if command == "menu":
+        
     data = load_data()
     if command == "save":
         if len(args) < 2:
